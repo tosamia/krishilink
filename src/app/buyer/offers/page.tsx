@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import Image from "next/image";
+import { CropImage } from "@/components/crop-image";
 import Link from "next/link";
 import { Handshake, Package, Store, Undo2 } from "lucide-react";
 
@@ -14,7 +14,7 @@ import { EmptyState } from "@/components/ui/empty-state";
 import { ConfirmDialog } from "@/components/ui/modal";
 import { withdrawOffer } from "@/lib/api";
 import { breakdownForOffer } from "@/lib/api/pricing";
-import { formatBDT, formatDateTime, formatQuantity } from "@/lib/format";
+import { formatBDT, formatDateTime, formatQuantity, displayCropName } from "@/lib/format";
 import { useStoreData } from "@/hooks/use-store-data";
 import { useApp } from "@/providers/app-provider";
 import type { Offer } from "@/types";
@@ -105,19 +105,26 @@ export default function BuyerOffersPage() {
                 <CardContent className="flex flex-col gap-4">
                   <div className="flex flex-wrap items-start justify-between gap-4">
                     <div className="flex min-w-0 flex-1 items-start gap-3">
-                      {listing?.photoUrl ? (
-                        <Image
-                          src={listing.photoUrl}
-                          alt={listing.name}
+                      <Link
+                        href={`/marketplace/${offer.listingId}`}
+                        className="h-16 w-24 shrink-0 overflow-hidden rounded-xl"
+                        aria-label={displayCropName(listing?.name ?? offer.listingId, language)}
+                      >
+                        <CropImage
+                          src={listing?.photoUrl}
+                          alt={displayCropName(listing?.name ?? offer.listingId, language)}
                           width={120}
                           height={80}
                           sizes="120px"
-                          className="h-16 w-24 shrink-0 rounded-xl object-cover"
+                          className="h-16 w-24 object-cover"
+                          iconClassName="h-6 w-6"
                         />
-                      ) : null}
+                      </Link>
                       <div className="min-w-0">
                         <h2 className="truncate text-base font-bold text-forest-900">
-                          {listing?.name ?? offer.listingId}
+                          <Link href={`/marketplace/${offer.listingId}`} className="hover:underline">
+                            {displayCropName(listing?.name ?? offer.listingId, language)}
+                          </Link>
                         </h2>
                         <p className="mt-0.5 text-sm text-forest-900/65">
                           {t("orders.farmer")}: {listing?.farmerName ?? "—"}

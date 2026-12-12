@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import Image from "next/image";
+import { CropImage } from "@/components/crop-image";
 import Link from "next/link";
 import { PackageCheck, Truck } from "lucide-react";
 
@@ -136,19 +136,22 @@ export default function OrdersPage() {
               <CardContent className="flex flex-col gap-4">
                 <div className="flex flex-wrap items-start justify-between gap-4">
                   <div className="flex min-w-0 flex-1 items-start gap-3">
-                    {order.photoUrl ? (
-                      <Image
+                    <Link href={`/marketplace/${order.listingId}`} className="block h-16 w-24 shrink-0 overflow-hidden rounded-xl" aria-label={displayCropName(order.cropName, language)}>
+                      <CropImage
                         src={order.photoUrl}
                         alt={displayCropName(order.cropName, language)}
                         width={120}
                         height={80}
                         sizes="120px"
-                        className="h-16 w-24 shrink-0 rounded-xl object-cover"
+                        className="h-16 w-24 object-cover"
+                        iconClassName="h-6 w-6"
                       />
-                    ) : null}
+                    </Link>
                     <div className="min-w-0">
                       <h2 className="truncate text-base font-bold text-forest-900">
-                        {displayCropName(order.cropName, language)}
+                        <Link href={`/marketplace/${order.listingId}`} className="hover:underline">
+                          {displayCropName(order.cropName, language)}
+                        </Link>
                       </h2>
                       <p className="mt-0.5 text-sm text-forest-900/65">
                         {role === "farmer"

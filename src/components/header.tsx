@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useSyncExternalStore } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
@@ -23,7 +23,17 @@ const emptySubscribe = () => () => {};
 export function Header() {
   const pathname = usePathname();
   const { t, role, user, signOut } = useApp();
-  const [menuOpen, setMenuOpen] = useState(false);
+  const [menuOpenFor, setMenuOpenFor] = useState<string | null>(null);
+  const menuOpen = menuOpenFor === pathname;
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") setMenuOpenFor(null);
+    }
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [menuOpen]);
   // Server snapshot and first client/hydration render are both false,
   // so server HTML and the browser's first render are identical.
   const mounted = useSyncExternalStore(emptySubscribe, () => true, () => false);
@@ -56,7 +66,7 @@ export function Header() {
         <Link
           href="/"
           className="flex items-center gap-2 text-forest-900"
-          onClick={() => setMenuOpen(false)}
+          onClick={() => setMenuOpenFor(null)}
         >
           <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-forest-700 text-white">
             <Leaf className="h-5 w-5" aria-hidden />
@@ -121,7 +131,7 @@ export function Header() {
 
         <button
           type="button"
-          onClick={() => setMenuOpen((open) => !open)}
+          onClick={() => setMenuOpenFor((open) => (open === pathname ? null : pathname))}
           aria-expanded={menuOpen}
           aria-label={menuOpen ? t("nav.closeMenu") : t("nav.menu")}
           className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-forest-900/15 bg-white text-forest-800 lg:hidden"
@@ -144,7 +154,7 @@ export function Header() {
               <Link
                 key={link.href}
                 href={link.href}
-                onClick={() => setMenuOpen(false)}
+                onClick={() => setMenuOpenFor(null)}
                 className={[
                   "rounded-lg px-3 py-3 text-base font-semibold transition",
                   isActive(link.href)
@@ -163,7 +173,7 @@ export function Header() {
               <div className="mt-2 flex flex-wrap items-center gap-2 border-t border-forest-900/10 pt-4">
                 <Link
                   href="/profile"
-                  onClick={() => setMenuOpen(false)}
+                  onClick={() => setMenuOpenFor(null)}
                   className="inline-flex min-h-11 items-center gap-2 rounded-lg px-3 text-base font-semibold text-forest-800"
                 >
                   <UserIcon className="h-4 w-4" aria-hidden />
@@ -174,7 +184,7 @@ export function Header() {
                   size="lg"
                   onClick={() => {
                     signOut();
-                    setMenuOpen(false);
+                    setMenuOpenFor(null);
                   }}
                 >
                   <LogOut className="h-4 w-4" aria-hidden />
@@ -183,12 +193,12 @@ export function Header() {
               </div>
             ) : (
               <div className="mt-2 flex flex-col gap-2 border-t border-forest-900/10 pt-4">
-                <Link href="/login" onClick={() => setMenuOpen(false)}>
+                <Link href="/login" onClick={() => setMenuOpenFor(null)}>
                   <Button variant="outline" size="lg" fullWidth>
                     {t("nav.login")}
                   </Button>
                 </Link>
-                <Link href="/register" onClick={() => setMenuOpen(false)}>
+                <Link href="/register" onClick={() => setMenuOpenFor(null)}>
                   <Button size="lg" fullWidth>
                     {t("nav.register")}
                   </Button>

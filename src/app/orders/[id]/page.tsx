@@ -1,7 +1,7 @@
 "use client";
 
 import { Suspense, useMemo, useState } from "react";
-import Image from "next/image";
+import { CropImage } from "@/components/crop-image";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { ArrowLeft, ArrowRight, History, Package } from "lucide-react";
@@ -63,9 +63,7 @@ function OrderDetail() {
   const breakdown = breakdownForOrder(order);
   const next = nextOrderStatus(order.status);
   const isParty =
-    user === null ||
-    user.id === order.farmerId ||
-    user.id === order.buyerId;
+    !!user && (user.id === order.farmerId || user.id === order.buyerId);
 
   function statusLabel(status: OrderStatus) {
     switch (status) {
@@ -107,17 +105,15 @@ function OrderDetail() {
 
       <Card className="overflow-hidden">
         <div className="relative aspect-[16/9] w-full bg-forest-100 sm:aspect-[21/9]">
-          {order.photoUrl ? (
-            <Image
-              src={order.photoUrl}
-              alt={displayCropName(order.cropName, language)}
-              width={1200}
-              height={600}
-              priority
-              sizes="(max-width: 1024px) 100vw, 900px"
-              className="h-full w-full object-cover"
-            />
-          ) : null}
+          <CropImage
+            src={order.photoUrl}
+            alt={displayCropName(order.cropName, language)}
+            width={1200}
+            height={600}
+            sizes="(max-width: 1024px) 100vw, 900px"
+            className="h-full w-full object-cover"
+            iconClassName="h-14 w-14"
+          />
         </div>
         <CardContent className="flex flex-col gap-4">
           <div className="flex flex-wrap items-start justify-between gap-4">
@@ -160,6 +156,42 @@ function OrderDetail() {
               </dd>
             </div>
           </dl>
+
+          <div className="grid gap-3 sm:grid-cols-2">
+            <div className="rounded-xl border border-forest-900/10 bg-white px-4 py-3">
+              <p className="text-xs font-semibold uppercase tracking-wide text-forest-900/55">
+                {t("delivery.pickup")}
+              </p>
+              <p className="mt-1 text-sm font-semibold text-forest-900">
+                {order.pickupLocation || store.listings.find((l) => l.id === order.listingId)?.location || order.farmerName}
+              </p>
+            </div>
+            <div className="rounded-xl border border-forest-900/10 bg-white px-4 py-3">
+              <p className="text-xs font-semibold uppercase tracking-wide text-forest-900/55">
+                {t("delivery.destination")}
+              </p>
+              {order.deliveryAddress ? (
+                <div className="mt-1 space-y-1 text-sm text-forest-900">
+                  <p className="font-semibold">
+                    {t("delivery.recipientName")}: {order.deliveryAddress.recipientName}
+                  </p>
+                  <p>
+                    {t("delivery.phone")}: <span dir="ltr">{order.deliveryAddress.phone}</span>
+                  </p>
+                  <p>
+                    {[order.deliveryAddress.village, order.deliveryAddress.upazila, order.deliveryAddress.district]
+                      .filter(Boolean)
+                      .join(", ")}
+                  </p>
+                  <p className="text-forest-900/75">{order.deliveryAddress.addressLine}</p>
+                </div>
+              ) : (
+                <p className="mt-1 text-sm font-medium text-amber-800">
+                  {t("delivery.notProvided")}
+                </p>
+              )}
+            </div>
+          </div>
         </CardContent>
       </Card>
 

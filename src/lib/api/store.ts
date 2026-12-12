@@ -39,6 +39,49 @@ function canUseStorage(): boolean {
   }
 }
 
+function reconcileStoreImages(store: DemoStore): { store: DemoStore; changed: boolean } {
+  const seed = createSeedStore();
+  const seedListings = new Map(seed.listings.map((l) => [l.id, l]));
+  const seedOrders = new Map(seed.orders.map((o) => [o.id, o]));
+
+  let changed = false;
+
+  const listings = store.listings.map((listing) => {
+    const seeded = seedListings.get(listing.id);
+    if (!seeded) return listing;
+    if (listing.photoUrl === seeded.photoUrl) return listing;
+    changed = true;
+    return { ...listing, photoUrl: seeded.photoUrl };
+  });
+
+  // Keep any seeded listings that are missing (defensive), preserving existing ones.
+  for (const seeded of seed.listings) {
+    if (!listings.some((l) => l.id === seeded.id)) {
+      // Do not resurrect removed demo data; only reconcile existing records.
+    }
+  }
+
+  const orders = store.orders.map((order) => {
+    const seeded = seedOrders.get(order.id);
+    if (seeded) {
+      if (order.photoUrl === seeded.photoUrl) return order;
+      changed = true;
+      return { ...order, photoUrl: seeded.photoUrl };
+    }
+
+    // For orders created from seeded listings, keep photo in sync with the listing's
+    // current (reconciled) photo URL without changing any other order data.
+    const listing = listings.find((l) => l.id === order.listingId);
+    if (listing && order.photoUrl !== listing.photoUrl) {
+      changed = true;
+      return { ...order, photoUrl: listing.photoUrl };
+    }
+    return order;
+  });
+
+  return { store: { ...store, listings, orders }, changed };
+}
+
 export function readStore(): DemoStore {
   if (!canUseStorage()) return createSeedStore();
   try {
@@ -49,11 +92,19 @@ export function readStore(): DemoStore {
       return seeded;
     }
     const parsed = JSON.parse(raw) as Partial<DemoStore>;
-    return {
+    const store: DemoStore = {
       listings: parsed.listings ?? [],
       offers: parsed.offers ?? [],
       orders: parsed.orders ?? [],
     };
+
+    // Reconcile seeded demo image URLs so updated crop photos appear without
+    // resetting localStorage or changing IDs/prices/quantities/offers/orders.
+    const reconciled = reconcileStoreImages(store);
+    if (reconciled.changed) {
+      writeStore(reconciled.store);
+    }
+    return reconciled.store;
   } catch {
     return createSeedStore();
   }

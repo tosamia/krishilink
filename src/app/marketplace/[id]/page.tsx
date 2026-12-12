@@ -1,7 +1,7 @@
 "use client";
 
 import { Suspense, useMemo, useState } from "react";
-import Image from "next/image";
+import { CropImage } from "@/components/crop-image";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import {
@@ -39,9 +39,21 @@ function ProductDetailsContent() {
   const [offeredPrice, setOfferedPrice] = useState("");
   const [quantity, setQuantity] = useState("");
   const [message, setMessage] = useState("");
+  const [recipientName, setRecipientName] = useState("");
+  const [phone, setPhone] = useState("");
+  const [district, setDistrict] = useState("");
+  const [upazila, setUpazila] = useState("");
+  const [village, setVillage] = useState("");
+  const [addressLine, setAddressLine] = useState("");
   const [errors, setErrors] = useState<{
     offeredPrice?: string;
     quantity?: string;
+    recipientName?: string;
+    phone?: string;
+    district?: string;
+    upazila?: string;
+    village?: string;
+    addressLine?: string;
   }>({});
   const [submitting, setSubmitting] = useState(false);
   const [success, setSuccess] = useState<string | null>(null);
@@ -84,6 +96,12 @@ function ProductDetailsContent() {
     setOfferedPrice(String(listing.askingPrice));
     setQuantity(String(listing.quantity));
     setMessage("");
+    setRecipientName(user?.name ?? "");
+    setPhone(user?.phone ?? "");
+    setDistrict("");
+    setUpazila("");
+    setVillage("");
+    setAddressLine("");
     setErrors({});
     setSuccess(null);
     setOfferOpen(true);
@@ -91,7 +109,7 @@ function ProductDetailsContent() {
 
   function submitOffer() {
     if (!listing || !user) return;
-    const nextErrors: { offeredPrice?: string; quantity?: string } = {};
+    const nextErrors: { offeredPrice?: string; quantity?: string; recipientName?: string; phone?: string; district?: string; upazila?: string; village?: string; addressLine?: string } = {};
     const priceValue = Number(offeredPrice);
     const quantityValue = Number(quantity);
 
@@ -103,6 +121,12 @@ function ProductDetailsContent() {
     else if (!Number.isFinite(quantityValue) || quantityValue <= 0) {
       nextErrors.quantity = "Enter a quantity greater than zero";
     }
+    if (!recipientName.trim()) nextErrors.recipientName = t("common.required");
+    if (!phone.trim()) nextErrors.phone = t("common.required");
+    if (!district.trim()) nextErrors.district = t("common.required");
+    if (!upazila.trim()) nextErrors.upazila = t("common.required");
+    if (!village.trim()) nextErrors.village = t("common.required");
+    if (!addressLine.trim()) nextErrors.addressLine = t("common.required");
 
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length > 0) return;
@@ -113,6 +137,14 @@ function ProductDetailsContent() {
       offeredPrice: priceValue,
       quantity: quantityValue,
       message,
+      deliveryAddress: {
+        recipientName: recipientName.trim(),
+        phone: phone.trim(),
+        district: district.trim(),
+        upazila: upazila.trim(),
+        village: village.trim(),
+        addressLine: addressLine.trim(),
+      },
     });
 
     if (result.status === "error") {
@@ -151,21 +183,15 @@ function ProductDetailsContent() {
         <div className="flex flex-col gap-6">
           <Card className="overflow-hidden">
             <div className="relative aspect-[3/2] w-full bg-forest-100">
-              {listing.photoUrl ? (
-                <Image
-                  src={listing.photoUrl}
-                  alt={displayCropName(listing.name, language)}
-                  width={1200}
-                  height={800}
-                  priority
-                  sizes="(max-width: 1024px) 100vw, 60vw"
-                  className="h-full w-full object-cover"
-                />
-              ) : (
-                <div className="flex h-full w-full items-center justify-center text-forest-400">
-                  <Sprout className="h-12 w-12" aria-hidden />
-                </div>
-              )}
+              <CropImage
+                src={listing.photoUrl}
+                alt={displayCropName(listing.name, language)}
+                width={1200}
+                height={800}
+                sizes="(max-width: 1024px) 100vw, 60vw"
+                className="h-full w-full object-cover"
+                iconClassName="h-16 w-16"
+              />
               <span className="absolute left-3 top-3">
                 <Badge tone="accent">{category[language]}</Badge>
               </span>
@@ -333,6 +359,59 @@ function ProductDetailsContent() {
             error={errors.quantity}
             required
           />
+          <div className="rounded-xl border border-forest-900/10 bg-forest-50/60 p-4">
+            <p className="text-sm font-bold text-forest-900">{t("delivery.title")}</p>
+            <p className="mt-1 text-xs text-forest-900/65">{t("delivery.helper")}</p>
+            <div className="mt-3 grid gap-4 sm:grid-cols-2">
+              <Input
+                label={t("delivery.recipientName")}
+                value={recipientName}
+                onChange={(event) => setRecipientName(event.target.value)}
+                error={errors.recipientName}
+                required
+              />
+              <Input
+                label={t("delivery.phone")}
+                value={phone}
+                onChange={(event) => setPhone(event.target.value)}
+                error={errors.phone}
+                required
+              />
+              <Input
+                label={t("delivery.district")}
+                value={district}
+                onChange={(event) => setDistrict(event.target.value)}
+                error={errors.district}
+                required
+              />
+              <Input
+                label={t("delivery.upazila")}
+                value={upazila}
+                onChange={(event) => setUpazila(event.target.value)}
+                error={errors.upazila}
+                required
+              />
+              <div className="sm:col-span-2">
+                <Input
+                  label={t("delivery.village")}
+                  value={village}
+                  onChange={(event) => setVillage(event.target.value)}
+                  error={errors.village}
+                  required
+                />
+              </div>
+              <div className="sm:col-span-2">
+                <Textarea
+                  label={t("delivery.addressLine")}
+                  value={addressLine}
+                  onChange={(event) => setAddressLine(event.target.value)}
+                  error={errors.addressLine}
+                  required
+                />
+              </div>
+            </div>
+          </div>
+
           <Textarea
             label={t("offer.message")}
             value={message}

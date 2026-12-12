@@ -61,6 +61,15 @@ export interface CropListing {
   updatedAt: string;
 }
 
+export interface DeliveryAddress {
+  recipientName: string;
+  phone: string;
+  district: string;
+  upazila: string;
+  village: string;
+  addressLine: string;
+}
+
 export interface Offer {
   id: string;
   listingId: string;
@@ -70,6 +79,8 @@ export interface Offer {
   offeredPrice: number;
   quantity: number;
   message: string;
+  /** Delivery destination provided by buyer (demo). Optional for backward compatibility. */
+  deliveryAddress?: DeliveryAddress;
   status: OfferStatus;
   createdAt: string;
   respondedAt?: string;
@@ -105,6 +116,10 @@ export interface Order {
   farmerNet: number;
   /** Total the buyer pays. */
   buyerTotal: number;
+  /** Pickup location from the farmer/listing at order time. */
+  pickupLocation?: string;
+  /** Buyer's delivery destination (demo). Missing for legacy orders. */
+  deliveryAddress?: DeliveryAddress;
   status: OrderStatus;
   history: OrderEvent[];
   createdAt: string;
@@ -149,6 +164,7 @@ export interface OfferInput {
   offeredPrice: number;
   quantity: number;
   message: string;
+  deliveryAddress?: DeliveryAddress;
 }
 
 /** Result wrapper used by the api layer so UI can show loading / error states. */

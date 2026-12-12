@@ -52,14 +52,16 @@ export function formatDateTime(iso: string, language: Language = "en"): string {
 const CROP_NAME_BN: Record<string, string> = {
   "Fresh Tomato (টমেটো)": "তাজা টমেটো",
   "Fine Quality Rice": "উন্নত মানের চাল",
-  "Haldipur Mango": "হালদিপুর আম",
-  "Storage Potato": "মজুদ আলু",
+  "Haldipur Mango": "হালদিপুরের আম",
+  "Storage Potato": "সংরক্ষিত আলু",
   "Green Chili": "কাঁচা মরিচ",
   "Masoor Dal (Pulse)": "মসুর ডাল",
   "Brinjal (Eggplant)": "বেগুন",
-  "Fine Onion": "দেশি পেঁয়াজ",
+  "Fine Onion": "উন্নত মানের পেঁয়াজ",
   "Wheat Grain": "গম",
   "Jute Fibre": "পাট আঁশ",
+  // Legacy corrupted names kept for backward-compatible display only.
+  "Fresh Tomato (হাঁস)": "তাজা টমেটো",
 };
 
 export function displayCropName(name: string, language: Language): string {

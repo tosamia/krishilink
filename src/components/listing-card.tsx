@@ -1,8 +1,8 @@
 "use client";
 
-import Image from "next/image";
+import { CropImage } from "@/components/crop-image";
 import Link from "next/link";
-import { MapPin, Package, Sprout } from "lucide-react";
+import { MapPin, Package } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -28,20 +28,14 @@ export function ListingCard({
         href={`/marketplace/${listing.id}`}
         className="relative block aspect-[3/2] w-full overflow-hidden bg-forest-100"
       >
-        {listing.photoUrl ? (
-          <Image
-            src={listing.photoUrl}
-            alt={displayCropName(listing.name, language)}
-            width={600}
-            height={400}
-            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-            className="h-full w-full object-cover"
-          />
-        ) : (
-          <div className="flex h-full w-full items-center justify-center text-forest-400">
-            <Sprout className="h-10 w-10" aria-hidden />
-          </div>
-        )}
+        <CropImage
+          src={listing.photoUrl}
+          alt={displayCropName(listing.name, language)}
+          width={600}
+          height={400}
+          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+          className="h-full w-full object-cover"
+        />
         <span className="absolute left-3 top-3">
           <Badge tone="accent">{category[language]}</Badge>
         </span>

@@ -50,7 +50,7 @@ export const SEED_LISTINGS: CropListing[] = [
     id: "crop-rahim-tomato",
     farmerId: DEMO_FARMER.id,
     farmerName: DEMO_FARMER.name,
-    name: "Fresh Tomato (হাঁস)",
+    name: "Fresh Tomato (টমেটো)",
     description:
       "Vine-ripened tomato harvested this week from Rahim Mia's field in Bogura. Sample demo listing - sample data only.",
     photoUrl: DEMO_IMAGES.tomato,

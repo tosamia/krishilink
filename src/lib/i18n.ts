@@ -265,6 +265,18 @@ export const DICTIONARY = {
     bn: "সব অঙ্কগুলো শুধু ব্যাখ্যার জন্য সাজানো ডেমো মান। এগুলো লাইভ বাজার দর নয় এবং কোনো পেমেন্ট প্রক্রিয়া হয় না।",
   },
 
+  "delivery.title": { en: "Delivery address (demo)", bn: "ডেলিভারির ঠিকানা (ডেমো)" },
+  "delivery.helper": { en: "This address is collected for the demo order workflow only.", bn: "এই ঠিকানাটি শুধুমাত্র ডেমো অর্ডার কার্যক্রমের জন্য নেওয়া হচ্ছে।" },
+  "delivery.recipientName": { en: "Recipient name", bn: "প্রাপকের নাম" },
+  "delivery.phone": { en: "Phone number", bn: "ফোন নম্বর" },
+  "delivery.district": { en: "District", bn: "জেলা" },
+  "delivery.upazila": { en: "Upazila", bn: "উপজেলা" },
+  "delivery.village": { en: "Village/area", bn: "গ্রাম/এলাকা" },
+  "delivery.addressLine": { en: "Detailed delivery address", bn: "বিস্তারিত ডেলিভারি ঠিকানা" },
+  "delivery.pickup": { en: "Crop pickup location", bn: "ফসল তোলার স্থান" },
+  "delivery.destination": { en: "Buyer's delivery destination", bn: "ক্রেতার ডেলিভারি গন্তব্য" },
+  "delivery.notProvided": { en: "Delivery address not provided", bn: "ডেলিভারির ঠিকানা দেওয়া হয়নি" },
+
   "profile.title": { en: "Profile", bn: "প্রোফাইল" },
   "profile.editTitle": { en: "Edit profile", bn: "প্রোফাইল সম্পাদনা" },
   "profile.saved": { en: "Profile saved.", bn: "প্রোফাইল সংরক্ষিত হয়েছে।" },

@@ -55,16 +55,18 @@ export const LOCATIONS = [
  * next.config.ts allows `images.unsplash.com`.
  */
 export const DEMO_IMAGES = {
-  tomato: "https://images.unsplash.com/photo-1592924357228-91a4daadcfea?w=1200&h=800&fit=crop&auto=format",
-  rice: "https://images.unsplash.com/photo-1586201375761-83865001e31c?w=1200&h=800&fit=crop&auto=format",
-  mango: "https://images.unsplash.com/photo-1553279768-865429fa0078?w=1200&h=800&fit=crop&auto=format",
-  potato: "https://images.unsplash.com/photo-1518977676601-b53f82aba655?w=1200&h=800&fit=crop&auto=format",
-  chili: "https://images.unsplash.com/photo-1583663848850-46af132dc08e?w=1200&h=800&fit=crop&auto=format",
-  lentil: "https://images.unsplash.com/photo-1587049352846-4a222e784d38?w=1200&h=800&fit=crop&auto=format",
-  eggplant: "https://images.unsplash.com/photo-1615484477778-ca3b77940c25?w=1200&h=800&fit=crop&auto=format",
-  onion: "https://images.unsplash.com/photo-1508747703725-719777637510?w=1200&h=800&fit=crop&auto=format",
-  wheat: "https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?w=1200&h=800&fit=crop&auto=format",
-  jute: "https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=1200&h=800&fit=crop&auto=format",
+  // Crop photos: local verified copies from Wikimedia Commons (crop-named source files).
+  // Verified by Wikimedia imageinfo metadata (ObjectName/ImageDescription) and local JPEG decode.
+  tomato: "/images/crops/tomato.jpg",
+  rice: "/images/crops/rice.jpg",
+  mango: "/images/crops/mango.jpg",
+  potato: "/images/crops/potato.jpg",
+  chili: "/images/crops/chili.jpg",
+  lentil: "/images/crops/lentil.jpg",
+  eggplant: "/images/crops/eggplant.jpg",
+  onion: "/images/crops/onion.jpg",
+  wheat: "/images/crops/wheat.jpg",
+  jute: "/images/crops/jute.jpg",
   farmer: "https://images.unsplash.com/photo-1590682680695-43b964a3ae17?w=400&h=400&fit=crop&auto=format",
   market: "https://images.unsplash.com/photo-1488459716781-31db52582fe9?w=1600&h=900&fit=crop&auto=format",
   hero: "https://images.unsplash.com/photo-1500937386664-56d1dfef3854?w=1600&h=900&fit=crop&auto=format",

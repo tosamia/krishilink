@@ -9,8 +9,8 @@ import type { Order, OrderStatus } from "@/types";
 
 const STATUS_ICON: Record<OrderStatus, string> = {
   confirmed: "অর্ডার নিশ্চিত",
-  collected: "ফসল সংগৃহীত",
-  in_transit: "পরিবহনে",
+  collected: "ফসল সংগ্রহ করা হয়েছে",
+  in_transit: "পথে আছে",
   delivered: "ডেলিভারি সম্পন্ন",
 };
 

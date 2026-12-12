@@ -193,6 +193,23 @@ export function listOffersForFarmer(farmerId: string): Offer[] {
     .sort((a, b) => b.createdAt.localeCompare(a.createdAt));
 }
 
+function normalizeDeliveryAddress(input: OfferInput["deliveryAddress"]) {
+  if (!input) return undefined;
+  const address = {
+    recipientName: input.recipientName.trim(),
+    phone: input.phone.trim(),
+    district: input.district.trim(),
+    upazila: input.upazila.trim(),
+    village: input.village.trim(),
+    addressLine: input.addressLine.trim(),
+  };
+  const hasAny = Object.values(address).some(Boolean);
+  if (!hasAny) return undefined;
+  const hasAll = Object.values(address).every(Boolean);
+  if (!hasAll) return null;
+  return address;
+}
+
 export function createOffer(
   buyer: UserProfile,
   input: OfferInput,
@@ -202,6 +219,11 @@ export function createOffer(
   }
   if (!(input.quantity > 0)) {
     return fail("Quantity must be greater than zero");
+  }
+
+  const deliveryAddress = normalizeDeliveryAddress(input.deliveryAddress);
+  if (deliveryAddress === null) {
+    return fail("Delivery address is incomplete");
   }
 
   const store = readStore();
@@ -217,6 +239,7 @@ export function createOffer(
     offeredPrice: input.offeredPrice,
     quantity: input.quantity,
     message: input.message.trim(),
+    ...(deliveryAddress ? { deliveryAddress } : {}),
     status: "pending",
     createdAt: new Date().toISOString(),
   };
@@ -271,6 +294,8 @@ export function acceptOffer(
     platformFee: breakdown.platformFee,
     farmerNet: breakdown.farmerNet,
     buyerTotal: breakdown.buyerTotal,
+    pickupLocation: listing.location,
+    ...(offer.deliveryAddress ? { deliveryAddress: offer.deliveryAddress } : {}),
     status: "confirmed",
     history: [{ status: "confirmed", at: now, note: orderStatusNote("confirmed") }],
     createdAt: now,
