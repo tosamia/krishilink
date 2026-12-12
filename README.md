@@ -5,18 +5,20 @@
 **Live Website:** https://krishilink-rho.vercel.app/  
 **GitHub Repository:** https://github.com/tosamia/krishilink
 ## Project Screenshots
+## Project Screenshots
 
 ### 1. Homepage
-![KrishiLink Homepage](docs/screenshots/homepage.png)
+![KrishiLink Homepage](docs/screenshots/homepage.png.jpg)
 
 ### 2. Crop Marketplace
-![KrishiLink Marketplace](docs/screenshots/marketplace.png)
+![KrishiLink Marketplace](docs/screenshots/marketplace.png.jpg)
 
 ### 3. Crop Listing
-![Crop Listing](docs/screenshots/crop-listing.png)
+![Crop Listing](docs/screenshots/crop-listing.png.jpg)
 
-### 3. Buyer Offers
-![Buyer Offers](docs/screenshots/buyer-offer.png)
+### 4. Buyer Offers
+![Buyer Offers](docs/screenshots/buyer-offer.png.jpg)
+
 
 
 KrishiLink is a Bengali-first agricultural marketplace designed to connect farmers directly with potential buyers. It provides farmers with a digital platform to publish available crops and allows buyers to discover products, submit offers, and manage orders through one website.
