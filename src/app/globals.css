@@ -1,0 +1,70 @@
+@import "tailwindcss";
+
+@theme {
+  /* Deep forest green - primary brand colour */
+  --color-forest-50: #f2f8f2;
+  --color-forest-100: #e0eee0;
+  --color-forest-200: #c2ddc2;
+  --color-forest-300: #94c494;
+  --color-forest-400: #5fa45f;
+  --color-forest-500: #3d8b3d;
+  --color-forest-600: #2c6f2c;
+  --color-forest-700: #235823;
+  --color-forest-800: #1d471e;
+  --color-forest-900: #173a18;
+  --color-forest-950: #0c1f0d;
+
+  /* Fresh green - secondary accent */
+  --color-leaf-100: #e6f7d9;
+  --color-leaf-200: #d0edb4;
+  --color-leaf-300: #b0df8a;
+  --color-leaf-400: #8bc95f;
+  --color-leaf-500: #6bb03f;
+  --color-leaf-600: #4f8f2c;
+  --color-leaf-700: #3d7123;
+  --color-leaf-800: #335a20;
+  --color-leaf-900: #2b4b1e;
+
+  /* Warm off-white background */
+  --color-cream: #faf7f0;
+  --color-cream-dark: #f1ece0;
+
+  --font-sans: var(--font-app-sans);
+}
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-cream);
+  color: var(--color-forest-950);
+  font-family: var(--font-app-sans), system-ui, -apple-system, "Segoe UI",
+    "Noto Sans Bengali", "Hind Siliguri", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Bengali glyphs need a slightly larger line height for legibility. */
+:lang(bn) {
+  line-height: 1.75;
+}
+
+@layer components {
+  .surface-grid {
+    background-image:
+      radial-gradient(
+        circle at 15% 12%,
+        rgba(107, 176, 63, 0.14),
+        transparent 45%
+      ),
+      radial-gradient(
+        circle at 85% 8%,
+        rgba(35, 88, 35, 0.12),
+        transparent 40%
+      );
+  }
+}
